@@ -1,3 +1,4 @@
+
 name: Build DICE KING PRO APK
 
 on:
@@ -6,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,13 +23,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
         run: |
           unzip DICE_KING_PRO_Android_Project_Phone_Build.zip -d extracted
-          
+
       - name: Build APK
         run: |
           cd extracted/DICE_KING_PRO_Android_Project
